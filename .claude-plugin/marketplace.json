@@ -1,0 +1,22 @@
+{
+  "name": "claude-skill-google-flights-api",
+  "owner": {
+    "name": "John Cole",
+    "email": "29712567+johnisanerd@users.noreply.github.com"
+  },
+  "metadata": {
+    "description": "Use Google Flights as an API: structured flight search results via the Apify Google Flights Actor.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "apify-google-flights-api",
+      "source": "./apify-google-flights-api",
+      "skills": "./",
+      "description": "Structured Google Flights results by route and date: price, airlines, times, stops, duration, and price insights. One-way, round-trip, and multi-city with price, stop, and airline filters.",
+      "keywords": ["apify", "google-flights", "flights", "flight-search", "travel", "airfare", "json", "mcp", "claude"],
+      "category": "data-extraction",
+      "version": "1.0.0"
+    }
+  ]
+}
