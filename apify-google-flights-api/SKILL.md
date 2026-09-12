@@ -6,6 +6,7 @@ author_url: https://github.com/johnisanerd
 license: MIT
 metadata:
   version: "1.0"
+  keywords: "google flights api, flight search api, flight data api, scrape google flights, flight price api, google flights scraper, apify"
 ---
 
 # Google Flights API: Structured Flight Search Results
