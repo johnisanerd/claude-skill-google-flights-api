@@ -14,6 +14,12 @@ npx skills add johnisanerd/claude-skill-google-flights-api
 
 The skill lives in the `apify-google-flights-api/` folder. You can also copy that folder straight into your agent's skills directory.
 
+```bash
+git clone https://github.com/johnisanerd/claude-skill-google-flights-api.git
+mkdir -p ~/.claude/skills
+cp -R claude-skill-google-flights-api/apify-google-flights-api ~/.claude/skills/apify-google-flights-api
+```
+
 ## Powered by
 
 - Actor: [Google Flights API](https://apify.com/johnvc/Google-Flights-Data-Scraper-Flight-and-Price-Search?fpr=9n7kx3&fp_sid=skillrepo) (pay per page, MCP-ready)

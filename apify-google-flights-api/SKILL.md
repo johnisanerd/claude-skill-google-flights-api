@@ -39,11 +39,13 @@ Each dataset item is one page of results holding an `all_flights` array (about 3
 
 ## Run it with the Apify CLI
 
+Flight dates must be in the future. Replace the dates below with your own (YYYY-MM-DD).
+
 One-way search:
 
 ```bash
-apify actors call "johnvc/Google-Flights-Data-Scraper-Flight-and-Price-Search" -i '{"departure_id":"LAX","arrival_id":"JFK","outbound_date":"2026-08-14","max_pages":1}' \
-  --json \
+apify actors call "johnvc/Google-Flights-Data-Scraper-Flight-and-Price-Search" -i '{"departure_id":"LAX","arrival_id":"JFK","outbound_date":"2027-03-14","max_pages":1}' \
+  --output-dataset --silent \
   --user-agent apify-awesome-skills/apify-google-flights-api \
   2>/dev/null
 ```
@@ -51,13 +53,13 @@ apify actors call "johnvc/Google-Flights-Data-Scraper-Flight-and-Price-Search" -
 Round trip, nonstop only, under a price cap:
 
 ```bash
-apify actors call "johnvc/Google-Flights-Data-Scraper-Flight-and-Price-Search" -i '{"departure_id":"SFO","arrival_id":"CDG","outbound_date":"2026-09-10","return_date":"2026-09-20","max_stops":0,"max_price":900,"currency":"USD"}' \
-  --json \
+apify actors call "johnvc/Google-Flights-Data-Scraper-Flight-and-Price-Search" -i '{"departure_id":"SFO","arrival_id":"CDG","outbound_date":"2027-03-10","return_date":"2027-03-20","max_stops":0,"max_price":900,"currency":"USD","max_pages":1}' \
+  --output-dataset --silent \
   --user-agent apify-awesome-skills/apify-google-flights-api \
   2>/dev/null
 ```
 
-Every call carries the three flags this repo expects: `--json`, `--user-agent apify-awesome-skills/apify-google-flights-api`, and `2>/dev/null`.
+Every call carries the three flags this repo expects: `--output-dataset --silent`, `--user-agent apify-awesome-skills/apify-google-flights-api`, and `2>/dev/null`. `--output-dataset` prints the run's dataset items (the flight results) instead of the run details; don't combine it with `--json`, which the CLI rejects. Each item is one results page, so for one row per flight, flatten each item's `all_flights` array, for example by piping the output to `jq '[.[].all_flights[]]'`.
 
 ## Run it from Claude or another AI agent (MCP)
 
@@ -65,7 +67,7 @@ The Actor is MCP-ready. Add the hosted server URL:
 
 `https://mcp.apify.com/?tools=actors,docs,johnvc/Google-Flights-Data-Scraper-Flight-and-Price-Search`
 
-Then ask, for example: "Find nonstop flights from LAX to JFK on August 14 under $400 and list them by price." MCP setup docs: https://docs.apify.com/platform/integrations/mcp
+Then ask, for example: "Find nonstop flights from LAX to JFK on March 14 under $400 and list them by price." MCP setup docs: https://docs.apify.com/platform/integrations/mcp
 
 ## Workflow
 
