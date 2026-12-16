@@ -11,7 +11,6 @@ The primary Actor for this skill, plus travel Actors worth chaining. The agent r
 | User intent | Actor ID | Notes |
 |-------------|----------|-------|
 | Hotel search results for the destination | `johnvc/google-hotels-search-scraper` | Pair flights with stays. |
-| Destination ideas by budget from a home airport | `johnvc/google-travel-explore-api` | Explore-style destination feed. |
 | Ground directions at the destination | `johnvc/google-maps-directions-api` | Airport to hotel legs. |
 
 ## How to extend
